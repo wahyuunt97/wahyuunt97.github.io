@@ -184,6 +184,18 @@ export async function mountDeck({ projects, selected, open }) {
   const gameHint = document.querySelector('[data-game-hint]')
   const gameFound = document.querySelector('[data-game-found]')
   const gameKeys = document.querySelector('[data-game-keys]')
+  const winBadge = document.querySelector('[data-win-badge]')
+  const drone = document.querySelector('[data-drone]')
+  let droneTimer = 0
+  // One-shot reactions; the drone settles back to its idle hover afterwards.
+  function droneDo(name, ms) {
+    if (!drone) return
+    clearTimeout(droneTimer)
+    drone.classList.remove('drone-idle', 'drone-tilt', 'drone-spin', 'drone-hop')
+    void drone.offsetWidth
+    drone.classList.add(`drone-${name}`)
+    droneTimer = setTimeout(() => { drone.classList.remove('drone-tilt', 'drone-spin', 'drone-hop'); drone.classList.add('drone-idle') }, ms)
+  }
 
   picks.innerHTML = selected.map((p) => `<li><button type="button" data-pick="${p.slug}">${p.title.replace(/[<&]/g, '')}</button></li>`).join('')
 
@@ -408,10 +420,10 @@ export async function mountDeck({ projects, selected, open }) {
   const peek = (ms) => new Promise((r) => setTimeout(r, ms))
 
   function gridSlot(i) {
-    const sc = Math.min(0.82, (visW - 0.3) / (3 * CARD_W + 0.4))
+    const sc = Math.min(0.78, (visW - 0.3) / (3 * CARD_W + 0.4))
     const col = i % 3
     const row = Math.floor(i / 3)
-    return { x: (col - 1) * (CARD_W + 0.2) * sc, y: (0.5 - row) * (CARD_H + 0.2) * sc, z: 0.2, rx: 0, rz: 0, sc }
+    return { x: (col - 1) * (CARD_W + 0.2) * sc, y: (0.5 - row) * (CARD_H + 0.2) * sc - 0.12, z: 0.2, rx: 0, rz: 0, sc }
   }
   const cardLabel = (c, i) => {
     const up = flipped.includes(c) || matched.has(c)
@@ -434,6 +446,7 @@ export async function mountDeck({ projects, selected, open }) {
   }
   function leaveGame() {
     gamePanel.hidden = true
+    winBadge.hidden = true
     gameBtn.textContent = 'Play match'
     gameCards = []
     flipped = []
@@ -446,6 +459,7 @@ export async function mountDeck({ projects, selected, open }) {
     if (matched.has(card)) { open(p.slug, opener); return }
     if (flipped.includes(card)) return
     flipped.push(card)
+    droneDo('tilt', 420)
     syncGame()
     if (flipped.length < 2) { await flip(card, true); gameHint.textContent = 'Now find its twin.'; return }
     locked = true
@@ -461,6 +475,7 @@ export async function mountDeck({ projects, selected, open }) {
       li.firstChild.textContent = p.title
       gameFound.append(li)
       gameHint.textContent = `Matched: ${p.title}. Click its card or name to read more.`
+      droneDo('hop', 500)
       await Promise.all([bump(a), bump(b)])
     } else {
       gameHint.textContent = 'No match. Remember where they are.'
@@ -475,6 +490,8 @@ export async function mountDeck({ projects, selected, open }) {
       if (isBest) saveBest(moves)
       gameHint.textContent = `Cleared in ${moves} moves${isBest ? ', a new best' : `, best ${best}`}. Open any card to read the project.`
       gameHint.classList.add('is-win')
+      winBadge.hidden = false
+      droneDo('spin', 620)
     }
     locked = false
   }
@@ -488,8 +505,10 @@ export async function mountDeck({ projects, selected, open }) {
     leaveGame()
     gameFound.innerHTML = ''
     gameHint.classList.remove('is-win')
+    winBadge.hidden = true
     gameHint.textContent = ''
     dealtCard = null
+    droneDo('spin', 620)
     resetBtn.hidden = false
     status.textContent = 'Shuffling…'
     await gather()
@@ -537,10 +556,12 @@ export async function mountDeck({ projects, selected, open }) {
     leaveGame()
     dealtBox.hidden = true
     status.textContent = 'Shuffling…'
+    droneDo('spin', 620)
     await gather()
     await riffle()
     await cut()
     await riffle()
+    droneDo('tilt', 900)
     const p = await deal()
     status.textContent = ''
     dealtTitle.textContent = p.title

@@ -156,7 +156,30 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   overflow: hidden;
 }
+/* Hairline perspective floor under the cards; the canvas is transparent, so it shows through. */
+.deck__stage::before {
+  content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(640px, 100%); height: 34%; pointer-events: none;
+  background: url("img/floor-grid.svg") center bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
 .deck__stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; }
+/* One dealer drone with a job: it reacts to shuffling, dealing and matching. */
+.dealer-drone {
+  position: absolute; top: 4px; right: 4px; z-index: 2; pointer-events: none;
+  width: clamp(56px, 15%, 100px); height: auto; transform-origin: center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(255, 214, 10, 0.16));
+  transition: transform 0.32s var(--ease-out);
+}
+.dealer-drone.drone-idle { animation: drone-hover 3.4s ease-in-out infinite; }
+.dealer-drone.drone-tilt { animation: none; transform: translate(-10px, 8px) rotate(-14deg) scale(1.04); }
+.dealer-drone.drone-spin { animation: drone-spin 0.62s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.dealer-drone.drone-hop { animation: drone-hop 0.5s var(--ease-out); }
+@keyframes drone-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes drone-spin { 0% { transform: rotate(0); } 45% { transform: translateY(-10px) rotate(-185deg) scale(1.06); } 100% { transform: rotate(-360deg); } }
+@keyframes drone-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16px) scale(1.06); } 100% { transform: translateY(0); } }
+.is-still .dealer-drone { animation: none !important; transition: none; transform: none !important; }
 .deck__stage.is-hover canvas { cursor: pointer; }
 .deck__status {
   position: absolute; inset: auto 16px 16px; font-family: var(--mono); font-size: 13px; color: var(--text-dim);
@@ -185,6 +208,18 @@ button { font: inherit; color: inherit; }
 .picks button:hover, .picks button.is-hot { border-color: var(--y); color: var(--y); transform: translateY(-2px); }
 .deck__game { display: grid; gap: 10px; }
 .deck__game:not([hidden]) { animation: wipe-in 0.6s var(--ease-out) both; }
+.deck__win { display: flex; align-items: center; gap: 12px; }
+.deck__win img { flex: none; width: 64px; height: 64px; object-fit: contain; }
+.deck__win img:not([hidden]) { animation: wipe-in 0.5s var(--ease-out) both; }
+.unit {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 3px 9px;
+  border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg-raise);
+  font-weight: 700; font-size: 12px; letter-spacing: 0.06em; white-space: nowrap;
+}
+.unit i { width: 8px; height: 8px; border-radius: 1px; background: var(--y); }
+.status:has(.unit) { align-items: center; }
+@media (max-width: 520px) { .status:has(.unit) { flex-wrap: wrap; row-gap: 8px; } }
+.state-mascot { display: block; width: 88px; height: 88px; object-fit: contain; margin-bottom: 6px; }
 .deck__hint { font-size: 15px; color: var(--text); min-height: 1.5em; }
 .deck__hint.is-win { color: var(--y); font-weight: 700; }
 /* Keyboard-only mirror of the cards: hidden for mouse and touch, shown while a button has focus. */
