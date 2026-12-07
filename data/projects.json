@@ -186,6 +186,94 @@
    "completeness": 6.6
   },
   {
+   "slug": "community-guardian",
+   "title": "Community Guardian: Live Stream Sentinel",
+   "category": "Game",
+   "priority": 110,
+   "role": "Game Developer",
+   "timeline": "2026",
+   "outcome": [
+    "Released on itch.io (HTML5), made for Checkpoint Game Jam"
+   ],
+   "responsibility": [
+    "Developed the game in Unity as part of Team APA AJA BEBAS."
+   ],
+   "tech": [
+    "Unity",
+    "C#",
+    "WebGL"
+   ],
+   "thumbnail": "assets/assets/images/projects/community-guardian.png",
+   "video": "https://www.youtube.com/watch?v=hCSG0vCySUE",
+   "videos": [],
+   "links": [
+    {
+     "title": "itch.io",
+     "url": "https://wahyuunt97.itch.io/community-guardian"
+    }
+   ],
+   "body": "## Project Overview\nYou moderate AldoGaming's live stream. The chat is busy, Aldo is mid-game, and somewhere between the \"GG bro\" messages an account is quietly inviting viewers into a private group. Two minutes, one chat, and you have to read the context before you act.\n\n### Gameplay\n- **Inspect, then act**: Click a message to inspect the sender, then ban, timeout, pin, or reply with empathy, humor, a whisper or a fact.\n- **Two meters**: Community Health and Streamer Mood. If either hits zero, you lose.\n- **Pressure**: Paid TTS donations give you 4.5 seconds to read or mute, and a raid speeds up the chat in the last 40 seconds.\n- **Scoring**: Mood times Health, graded S to C. Rank S needs zero wrong bans.\n\nThe game touches on online extremist recruitment, loneliness and depression, and the in-game text is in Bahasa Indonesia.",
+   "completeness": 11.8
+  },
+  {
+   "slug": "juru-petung",
+   "title": "Juru Petung: Online Weton Consultation",
+   "category": "Game",
+   "priority": 110,
+   "role": "Game Developer",
+   "timeline": "Nov 2026",
+   "outcome": [
+    "Released on itch.io (HTML5), playable in English and Bahasa Indonesia"
+   ],
+   "responsibility": [
+    "Developed the game in Unity, including the Javanese weton and neptu calculation rules."
+   ],
+   "tech": [
+    "Unity",
+    "C#",
+    "WebGL"
+   ],
+   "thumbnail": "assets/assets/images/projects/juru-petung.png",
+   "video": "https://www.youtube.com/watch?v=u9rgbbq8NbM",
+   "videos": [],
+   "links": [
+    {
+     "title": "itch.io",
+     "url": "https://wahyuunt97.itch.io/juru-petung-online-weton-consultation"
+    }
+   ],
+   "body": "## Project Overview\nYour grandfather was the village juru petung, the man people asked for lucky days. Now you run an online weton consultation from his old primbon books, the Javanese calendar and a calculator.\n\n### Gameplay\n- **Five working days**: Up to 21 consultations, with the clock running from 08:00 to 16:00.\n- **Seven request types**: Couple matches, house moves, a baby's weton, moving dates and more.\n- **Learn the rule**: Every answer is followed by the step-by-step working, so a wrong answer still teaches.\n- **Trust and endings**: A wrong answer costs a star of trust. Three endings depend on accuracy and trust.\n- **Accessible**: Mouse or keyboard, and a Bahasa Indonesia version.",
+   "completeness": 11.5
+  },
+  {
+   "slug": "pesugihan-directors-cut",
+   "title": "Pesugihan: Director's Cut",
+   "category": "Game",
+   "priority": 110,
+   "role": "Game Developer",
+   "timeline": "Nov 2026",
+   "outcome": [
+    "Playable prototype on itch.io (browser and macOS), made for a game jam"
+   ],
+   "responsibility": [
+    "Developed the third-person horror hack-and-slash prototype in Unreal Engine."
+   ],
+   "tech": [
+    "Unreal Engine"
+   ],
+   "thumbnail": "assets/assets/images/projects/pesugihan-directors-cut.png",
+   "video": "https://www.youtube.com/watch?v=jmtenp9PTWY",
+   "videos": [],
+   "links": [
+    {
+     "title": "itch.io",
+     "url": "https://wahyuunt97.itch.io/pesugihan-directors-cut"
+    }
+   ],
+   "body": "## Project Overview\nA short third-person horror hack-and-slash rooted in Indonesian folklore. You are an overworked junior game programmer who makes a pesugihan deal and gets pulled into your own unfinished, haunted game.\n\n### Gameplay\n- **Breakable weapons**: Branches, hoes and machetes wear out, so you grab whatever is nearby.\n- **A broken build as a level**: Missing textures, T-posing ghosts and error messages floating in the trees.\n- **Director's Cut loop**: Die, wake up at your desk, take two.\n- **Two endings**: Under 15 minutes, with comic-book cutscenes.",
+   "completeness": 9.8
+  },
+  {
    "slug": "the-legend-of-axel",
    "title": "The Legend of Axel",
    "category": "Game",
@@ -262,6 +350,35 @@
    "links": [],
    "body": "## Project Overview\n\nKoto Bluesharks is a mobile application for a Japanese rugby club that transitioned from a WordPress-based website to a fully functional mobile experience. The app enhances fan engagement by providing exclusive content and a dedicated membership system.\n\n### Key Features\n- **News & Updates**: Integrated directly with the club's WordPress site.\n- **Membership Level**: Exclusive access for club members.\n- **Fan Engagement**: Wallpapers and interactive content.\n\n### Achievements\n- **Seamless Integration**: Successfully connected legacy WordPress data with modern mobile UI.\n- **Rapid Adoption**: Reached 50+ downloads within the first month of release.",
    "completeness": 6.3
+  },
+  {
+   "slug": "psx-kampung-malam",
+   "title": "PSX Kampung Malam: Village Horror Props",
+   "category": "Other",
+   "priority": 110,
+   "role": "3D Artist",
+   "timeline": "Nov 2026",
+   "outcome": [
+    "Free CC BY 4.0 asset pack on itch.io, 11 models and 21,244 triangles"
+   ],
+   "responsibility": [
+    "Modeled the pack in Blender and exported GLB and FBX with import settings for Godot, Unity and Unreal."
+   ],
+   "tech": [
+    "Blender",
+    "Low-poly"
+   ],
+   "thumbnail": "assets/assets/images/projects/psx-kampung-malam.png",
+   "video": null,
+   "videos": [],
+   "links": [
+    {
+     "title": "itch.io",
+     "url": "https://wahyuunt97.itch.io/psx-kampung-malam"
+    }
+   ],
+   "body": "## Project Overview\nA night in an Indonesian kampung as 11 low-poly, PS1-style props for horror, survival and retro games, including a night-watch hut, a funeral bier, a meatball cart and a motorbike.\n\n### Details\n- **Ready to drop in**: One mesh and one material per model, real-world scale, pivot on the floor.\n- **PS1 textures**: 128 to 512 px, 15-bit color, made for nearest filtering.\n- **Formats**: GLB for Godot and Blender, FBX with UCX collision for Unity and Unreal.",
+   "completeness": 6
   },
   {
    "slug": "cativity",
