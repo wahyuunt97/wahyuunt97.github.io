@@ -241,7 +241,7 @@ export async function mountDeck({ projects, selected, open }) {
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W * 1.5, CARD_H * 1.4), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }))
     shadow.position.set(0.12, -0.16, -0.02)
     group.add(shadow, front, back)
-    group.userData = { i, front, shadow, project: null, s: { x: 0, y: 0, z: 0, rx: 0, ry: Math.PI, rz: 0, sc: 0 }, lift: 0 }
+    group.userData = { i, front, back, shadow, project: null, s: { x: 0, y: 0, z: 0, rx: 0, ry: Math.PI, rz: 0, sc: 0 }, lift: 0 }
     table.add(group)
     return group
   })
@@ -582,7 +582,8 @@ export async function mountDeck({ projects, selected, open }) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
     ray.setFromCamera(ndc, camera)
     const targets = mode === 'fan' ? fanCards : mode === 'dealt' && dealtCard ? [dealtCard] : mode === 'game' ? gameCards : []
-    const hits = ray.intersectObjects(targets.map((c) => c.userData.front), false)
+    // A face-down card shows its back mesh and the front mesh faces away, so test both sides.
+    const hits = ray.intersectObjects(targets.flatMap((c) => [c.userData.front, c.userData.back]), false)
     return hits.length ? hits[0].object.parent : null
   }
   function setHover(card) {
