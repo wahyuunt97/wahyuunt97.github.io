@@ -185,10 +185,23 @@ export function openSheet(slug, opener) {
     ? `<div class="sheet__media"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(p.title)} video" width="1280" height="720" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
     : `<div class="sheet__media"><img src="${esc(p.thumbnail)}" alt="${esc(p.title)} cover image" width="1280" height="720"></div>`
   const listBlock = (title, items) => items.length ? `<div><h3>${title}</h3><ul class="sheet__list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''
-  const links = [...p.links, ...p.videos]
+  // Play/get links sit right under the media so they are seen without scrolling the whole sheet.
+  const linkLabel = (l) => {
+    const host = (() => { try { return new URL(l.url).hostname } catch { return '' } })()
+    if (host.includes('testflight.apple.com')) return 'Join on TestFlight'
+    if (host.endsWith('itch.io')) return 'Play on itch.io'
+    if (host.includes('apps.apple.com')) return 'App Store'
+    if (host.includes('play.google.com')) return 'Google Play'
+    return l.title || 'Open link'
+  }
+  const actions = p.links.length
+    ? `<div class="sheet__actions">${p.links.map((l, i) => `<a class="btn ${i === 0 ? 'btn--solid' : 'btn--line'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(linkLabel(l))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join('')}</div>`
+    : ''
+  const links = p.videos
   $('[data-sheet-body]').innerHTML = `
     <h2 class="sheet__title" id="sheet-title">${esc(p.title)}</h2>
     ${media}
+    ${actions}
     <dl class="sheet__meta">
       <div><dt>role</dt><dd>${esc(p.role)}</dd></div>
       <div><dt>timeline</dt><dd>${esc(p.timeline)}</dd></div>

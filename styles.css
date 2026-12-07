@@ -363,8 +363,9 @@ button { font: inherit; color: inherit; }
 .prose h2, .prose h3, .prose h4 { color: var(--text); font-family: var(--sans); font-size: 20px; letter-spacing: -0.01em; margin-top: 8px; }
 .prose ul { display: grid; gap: 6px; padding-left: 18px; list-style: square; }
 .prose strong { color: var(--text); }
-.sheet__links { display: flex; flex-wrap: wrap; gap: 10px; }
-.sheet__links a { min-height: 44px; }
+.sheet__actions, .sheet__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.sheet__actions a, .sheet__links a { min-height: 44px; }
+.sheet__actions .btn { padding: 0 22px; }
 
 /* ---------- reveal ---------- */
 /* Side insets stay negative so the timeline dots and card brackets outside the box aren't clipped. */
