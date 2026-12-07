@@ -51,7 +51,7 @@ function toTexture(cv, renderer) {
   return tex
 }
 
-function drawBack() {
+function drawBack(logo) {
   const cv = canvas()
   const g = cv.getContext('2d')
   roundRect(g, 0, 0, TEX_W, TEX_H, 34)
@@ -68,18 +68,22 @@ function drawBack() {
   g.strokeStyle = Y
   roundRect(g, 4, 4, TEX_W - 8, TEX_H - 8, 30)
   g.stroke()
-  g.fillStyle = '#111'
-  roundRect(g, 70, TEX_H / 2 - 130, TEX_W - 140, 260, 22)
-  g.fill()
-  g.lineWidth = 3
-  g.stroke()
+  // The logo is a yellow-framed plate, so it sits on the hatch like a stamp.
+  const lw = 300
+  const lh = 385
+  const lx = (TEX_W - lw) / 2
+  const ly = (TEX_H - lh) / 2 - 18
+  g.save()
+  roundRect(g, lx, ly, lw, lh, 22)
+  g.clip()
   g.fillStyle = Y
-  g.textAlign = 'center'
-  g.font = '700 132px "Space Grotesk"'
-  g.fillText('W/U', TEX_W / 2, TEX_H / 2 + 26)
+  g.fillRect(lx, ly, lw, lh)
+  if (logo) g.drawImage(logo, lx, ly, lw, lh)
+  g.restore()
   g.font = '400 26px "JetBrains Mono"'
+  g.textAlign = 'center'
   g.fillStyle = '#d0d0d0'
-  g.fillText('wahyuunt97', TEX_W / 2, TEX_H / 2 + 86)
+  g.fillText('wahyuunt97', TEX_W / 2, ly + lh + 52)
   return cv
 }
 
@@ -216,7 +220,13 @@ export async function mountDeck({ projects, selected, open }) {
   await document.fonts.load('700 42px "Space Grotesk"').catch(() => {})
   await document.fonts.load('400 20px "JetBrains Mono"').catch(() => {})
 
-  const backTex = toTexture(drawBack(), renderer)
+  const backTex = toTexture(drawBack(null), renderer)
+  loadImage('logo.png').then((img) => {
+    if (!img) return
+    backTex.image = drawBack(img)
+    backTex.needsUpdate = true
+    requestFrame()
+  })
   const geo = new THREE.PlaneGeometry(CARD_W, CARD_H)
   const faceCache = new Map()
   function faceFor(p) {

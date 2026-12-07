@@ -20,7 +20,7 @@ motion.subscribe(syncMotionUi)
 syncMotionUi()
 
 /* ---------- typer: types the headline once, like code going into a prompt, then stays ---------- */
-const headline = 'CRAFTING IMMERSIVE REALITIES AND\nENGAGING GAMES THROUGH 8+ YEARS OF\nRAPID, USER-DRIVEN DEVELOPMENT.'
+const headline = 'CRAFTING IMMERSIVE REALITIES AND\nENGAGING GAMES THROUGH 9+ YEARS OF\nRAPID, USER-DRIVEN DEVELOPMENT.'
 async function startTyper() {
   const el = $('[data-typer]')
   if (motion.paused) { el.textContent = headline; return }
