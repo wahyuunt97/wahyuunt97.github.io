@@ -187,7 +187,9 @@ button { font: inherit; color: inherit; }
 .deck__game:not([hidden]) { animation: wipe-in 0.6s var(--ease-out) both; }
 .deck__hint { font-size: 15px; color: var(--text); min-height: 1.5em; }
 .deck__hint.is-win { color: var(--y); font-weight: 700; }
+/* Keyboard-only mirror of the cards: hidden for mouse and touch, shown while a button has focus. */
 .game__keys { display: flex; gap: 8px; }
+.game__keys:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .game__keys button {
   width: 44px; height: 44px; border-radius: var(--r-ctl); font-family: var(--mono); font-weight: 700;
   background: var(--bg-raise); border: 1px solid var(--line-strong); color: var(--text-dim);

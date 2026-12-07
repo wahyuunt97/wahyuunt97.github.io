@@ -501,7 +501,6 @@ export async function mountDeck({ projects, selected, open }) {
     status.textContent = ''
     mode = 'game'
     setBusy(false)
-    gameKeys.firstChild.focus({ preventScroll: true })
   }
   gameBtn.addEventListener('click', startGame)
   gameKeys.addEventListener('click', (e) => {
