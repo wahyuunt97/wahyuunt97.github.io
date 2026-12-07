@@ -98,7 +98,7 @@ function renderGrid({ from = 0 } = {}) {
   gridState.hidden = list.length > 0
   if (!list.length) {
     grid.innerHTML = ''
-    gridState.innerHTML = `<img class="state-mascot" src="img/mascot-badge.png" alt="" width="84" height="92"><strong>Nothing filed under “${esc(state.filter)}” yet.</strong><span>Try another category.</span>
+    gridState.innerHTML = `<strong>Nothing filed under “${esc(state.filter)}” yet.</strong><span>Try another category.</span>
       <button class="btn btn--line" type="button" data-reset-filter>Show all projects</button>`
   } else if (from > 0) {
     grid.insertAdjacentHTML('beforeend', shown.slice(from).map((p, i) => cardHtml(p, i)).join(''))
@@ -123,7 +123,7 @@ function renderError() {
   grid.innerHTML = ''
   grid.setAttribute('aria-busy', 'false')
   gridState.hidden = false
-  gridState.innerHTML = `<img class="state-mascot" src="img/mascot-badge.png" alt="" width="84" height="92"><strong>The project list didn't load.</strong><span>$ fetch data/projects.json → failed. Check the connection and retry.</span>
+  gridState.innerHTML = `<strong>The project list didn't load.</strong><span>$ fetch data/projects.json → failed. Check the connection and retry.</span>
     <button class="btn btn--line" type="button" data-retry>Retry</button>`
 }
 

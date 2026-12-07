@@ -220,11 +220,10 @@ button { font: inherit; color: inherit; }
 .status:has(.unit) { align-items: center; }
 @media (max-width: 520px) { .status:has(.unit) { flex-wrap: wrap; row-gap: 8px; } }
 /* The badge art is cropped flush at its right and bottom edges, so it sits in a frame like an avatar tile. */
-.state-mascot, .deck__win img {
+.deck__win img {
   display: block; flex: none; object-fit: cover; object-position: right bottom;
   background: var(--bg-raise); border: 1px solid var(--y-deep); border-radius: 12px;
 }
-.state-mascot { width: 84px; height: 92px; margin-bottom: 6px; }
 .deck__hint { font-size: 15px; color: var(--text); min-height: 1.5em; }
 .deck__hint.is-win { color: var(--y); font-weight: 700; }
 /* Keyboard-only mirror of the cards: hidden for mouse and touch, shown while a button has focus. */
