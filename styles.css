@@ -209,7 +209,7 @@ button { font: inherit; color: inherit; }
 .deck__game { display: grid; gap: 10px; }
 .deck__game:not([hidden]) { animation: wipe-in 0.6s var(--ease-out) both; }
 .deck__win { display: flex; align-items: center; gap: 12px; }
-.deck__win img { flex: none; width: 64px; height: 64px; object-fit: contain; }
+.deck__win img { width: 58px; height: 64px; }
 .deck__win img:not([hidden]) { animation: wipe-in 0.5s var(--ease-out) both; }
 .unit {
   flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 3px 9px;
@@ -219,7 +219,12 @@ button { font: inherit; color: inherit; }
 .unit i { width: 8px; height: 8px; border-radius: 1px; background: var(--y); }
 .status:has(.unit) { align-items: center; }
 @media (max-width: 520px) { .status:has(.unit) { flex-wrap: wrap; row-gap: 8px; } }
-.state-mascot { display: block; width: 88px; height: 88px; object-fit: contain; margin-bottom: 6px; }
+/* The badge art is cropped flush at its right and bottom edges, so it sits in a frame like an avatar tile. */
+.state-mascot, .deck__win img {
+  display: block; flex: none; object-fit: cover; object-position: right bottom;
+  background: var(--bg-raise); border: 1px solid var(--y-deep); border-radius: 12px;
+}
+.state-mascot { width: 84px; height: 92px; margin-bottom: 6px; }
 .deck__hint { font-size: 15px; color: var(--text); min-height: 1.5em; }
 .deck__hint.is-win { color: var(--y); font-weight: 700; }
 /* Keyboard-only mirror of the cards: hidden for mouse and touch, shown while a button has focus. */
