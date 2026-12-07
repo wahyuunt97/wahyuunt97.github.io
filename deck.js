@@ -174,6 +174,12 @@ export async function mountDeck({ projects, selected, open }) {
   const dealtTitle = document.querySelector('[data-dealt-open]')
   const picksWrap = document.querySelector('[data-picks-wrap]')
   const picks = document.querySelector('[data-picks]')
+  const gameBtn = document.querySelector('[data-game]')
+  const gamePanel = document.querySelector('[data-game-panel]')
+  const gameStat = document.querySelector('[data-game-stat]')
+  const gameHint = document.querySelector('[data-game-hint]')
+  const gameFound = document.querySelector('[data-game-found]')
+  const gameKeys = document.querySelector('[data-game-keys]')
 
   picks.innerHTML = selected.map((p) => `<li><button type="button" data-pick="${p.slug}">${p.title.replace(/[<&]/g, '')}</button></li>`).join('')
 
@@ -295,7 +301,7 @@ export async function mountDeck({ projects, selected, open }) {
     }
   }
 
-  let mode = 'fan' // fan | busy | dealt
+  let mode = 'fan' // fan | busy | dealt | game
   let order = cards.map((_, i) => i) // bottom → top of the stack
   let dealtCard = null
   let lastSlug = null
@@ -373,14 +379,153 @@ export async function mountDeck({ projects, selected, open }) {
 
   function setBusy(b) {
     shuffleBtn.disabled = b
+    gameBtn.disabled = b
     resetBtn.disabled = b
     stage.setAttribute('aria-busy', String(b))
   }
+
+  /* ---------- memory match: three pairs of real project cards ---------- */
+  const PAIRS = 3
+  let gameCards = []
+  let flipped = []
+  let matched = new Set()
+  let moves = 0
+  let locked = false
+  const bestKey = 'wu-match-best'
+  const readBest = () => { try { return Number(localStorage.getItem(bestKey)) || 0 } catch { return 0 } }
+  const saveBest = (n) => { try { localStorage.setItem(bestKey, String(n)) } catch { /* private mode: best score just isn't kept */ } }
+  // Mismatched cards must stay visible long enough to read, even with reduced motion.
+  const peek = (ms) => new Promise((r) => setTimeout(r, ms))
+
+  function gridSlot(i) {
+    const sc = Math.min(0.82, (visW - 0.3) / (3 * CARD_W + 0.4))
+    const col = i % 3
+    const row = Math.floor(i / 3)
+    return { x: (col - 1) * (CARD_W + 0.2) * sc, y: (0.5 - row) * (CARD_H + 0.2) * sc, z: 0.2, rx: 0, rz: 0, sc }
+  }
+  const cardLabel = (c, i) => {
+    const up = flipped.includes(c) || matched.has(c)
+    return `Card ${i + 1}, ${up ? c.userData.project.title : 'face down'}`
+  }
+  function syncGame() {
+    gameStat.textContent = `· moves ${moves} · pairs ${matched.size / 2}/${PAIRS}`
+    gameKeys.querySelectorAll('button').forEach((b, i) => {
+      const c = gameCards[i]
+      b.setAttribute('aria-label', cardLabel(c, i))
+      b.classList.toggle('is-up', flipped.includes(c))
+      b.classList.toggle('is-matched', matched.has(c))
+    })
+  }
+  const flip = (c, up) => to(c, { ry: up ? 0 : Math.PI }, { dur: 0.4, e: ease.inOut, arc: up ? 0.3 : 0 })
+  async function bump(c) {
+    const sc = c.userData.s.sc
+    await to(c, { sc: sc * 1.1 }, { dur: 0.14, e: ease.out })
+    await to(c, { sc }, { dur: 0.22, e: ease.out })
+  }
+  function leaveGame() {
+    gamePanel.hidden = true
+    gameBtn.textContent = 'Play match'
+    gameCards = []
+    flipped = []
+    matched = new Set()
+  }
+
+  async function choose(card, opener) {
+    if (mode !== 'game' || locked || !card) return
+    const p = card.userData.project
+    if (matched.has(card)) { open(p.slug, opener); return }
+    if (flipped.includes(card)) return
+    flipped.push(card)
+    syncGame()
+    if (flipped.length < 2) { await flip(card, true); gameHint.textContent = 'Now find its twin.'; return }
+    locked = true
+    await flip(card, true)
+    moves++
+    const [a, b] = flipped
+    if (a.userData.project.slug === b.userData.project.slug) {
+      matched.add(a)
+      matched.add(b)
+      flipped = []
+      const li = document.createElement('li')
+      li.innerHTML = `<button type="button" data-found="${p.slug}"></button>`
+      li.firstChild.textContent = p.title
+      gameFound.append(li)
+      gameHint.textContent = `Matched: ${p.title}. Click its card or name to read more.`
+      await Promise.all([bump(a), bump(b)])
+    } else {
+      gameHint.textContent = 'No match. Remember where they are.'
+      await peek(900)
+      await Promise.all([flip(a, false), flip(b, false)])
+      flipped = []
+    }
+    syncGame()
+    if (matched.size === gameCards.length) {
+      const best = readBest()
+      const isBest = !best || moves < best
+      if (isBest) saveBest(moves)
+      gameHint.textContent = `Cleared in ${moves} moves${isBest ? ', a new best' : `, best ${best}`}. Open any card to read the project.`
+      gameHint.classList.add('is-win')
+    }
+    locked = false
+  }
+
+  async function startGame() {
+    if (mode === 'busy') return
+    mode = 'busy'
+    setBusy(true)
+    dealtBox.hidden = true
+    picksWrap.hidden = true
+    leaveGame()
+    gameFound.innerHTML = ''
+    gameHint.classList.remove('is-win')
+    gameHint.textContent = ''
+    dealtCard = null
+    resetBtn.hidden = false
+    status.textContent = 'Shuffling…'
+    await gather()
+    await riffle()
+    // Three distinct projects, each twice, dealt face down in random order.
+    const pool = [...projects].sort(() => Math.random() - 0.5).slice(0, PAIRS)
+    const faces = [...pool, ...pool].sort(() => Math.random() - 0.5)
+    const top = order.slice(-faces.length).reverse().map((ci) => cards[ci])
+    gameCards = top
+    order.filter((ci) => !top.includes(cards[ci])).forEach((ci) => to(cards[ci], { sc: 0, y: -0.8 }, { dur: 0.35, e: ease.inOut }))
+    top.forEach((c, i) => setFace(c, faces[i]))
+    moves = 0
+    gameKeys.innerHTML = top.map((_, i) => `<button type="button" data-card="${i}">${i + 1}</button>`).join('')
+    gamePanel.hidden = false
+    gameBtn.textContent = 'New game'
+    gameHint.textContent = 'Flip two cards. A pair opens the project.'
+    syncGame()
+    await Promise.all(top.map((c, i) => to(c, { ...gridSlot(i), ry: Math.PI }, { dur: 0.6, delay: i * 0.08, e: ease.back, arc: 0.6 })))
+    status.textContent = ''
+    mode = 'game'
+    setBusy(false)
+    gameKeys.firstChild.focus({ preventScroll: true })
+  }
+  gameBtn.addEventListener('click', startGame)
+  gameKeys.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-card]')
+    if (b) choose(gameCards[Number(b.dataset.card)], b)
+  })
+  gameFound.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-found]')
+    if (b) open(b.dataset.found, b)
+  })
+  function hoverKey(e) {
+    const i = e.target.closest('[data-card]')?.dataset.card
+    setHover(i === undefined ? null : gameCards[Number(i)] || null)
+  }
+  gameKeys.addEventListener('pointerover', hoverKey)
+  gameKeys.addEventListener('focusin', hoverKey)
+  gameKeys.addEventListener('pointerout', () => setHover(null))
+  gameKeys.addEventListener('focusout', () => setHover(null))
 
   shuffleBtn.addEventListener('click', async () => {
     if (mode === 'busy') return
     mode = 'busy'
     setBusy(true)
+    leaveGame()
     dealtBox.hidden = true
     status.textContent = 'Shuffling…'
     await gather()
@@ -399,9 +544,10 @@ export async function mountDeck({ projects, selected, open }) {
   })
 
   resetBtn.addEventListener('click', async () => {
-    if (mode !== 'dealt') return
+    if (mode !== 'dealt' && mode !== 'game') return
     mode = 'busy'
     setBusy(true)
+    leaveGame()
     dealtBox.hidden = true
     await gather()
     await wait(80)
@@ -436,7 +582,7 @@ export async function mountDeck({ projects, selected, open }) {
     const r = renderer.domElement.getBoundingClientRect()
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
     ray.setFromCamera(ndc, camera)
-    const targets = mode === 'fan' ? fanCards : mode === 'dealt' && dealtCard ? [dealtCard] : []
+    const targets = mode === 'fan' ? fanCards : mode === 'dealt' && dealtCard ? [dealtCard] : mode === 'game' ? gameCards : []
     const hits = ray.intersectObjects(targets.map((c) => c.userData.front), false)
     return hits.length ? hits[0].object.parent : null
   }
@@ -458,7 +604,8 @@ export async function mountDeck({ projects, selected, open }) {
   renderer.domElement.addEventListener('pointerleave', () => { pointer.tx = pointer.ty = 0; setHover(null) })
   renderer.domElement.addEventListener('click', (e) => {
     const c = hit(e)
-    if (c?.userData.project) open(c.userData.project.slug, shuffleBtn)
+    if (mode === 'game') choose(c, gameBtn)
+    else if (c?.userData.project) open(c.userData.project.slug, shuffleBtn)
   })
   picks.addEventListener('pointerover', (e) => {
     const slug = e.target.closest('[data-pick]')?.dataset.pick
@@ -512,6 +659,7 @@ export async function mountDeck({ projects, selected, open }) {
     camera.updateProjectionMatrix()
     visW = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect
     if (mode === 'fan') fanCards.forEach((c, i) => Object.assign(c.userData.s, fanSlot(i, selected.length)))
+    if (mode === 'game') gameCards.forEach((c, i) => Object.assign(c.userData.s, { ...gridSlot(i), ry: c.userData.s.ry }))
     if (mode === 'dealt') {
       const { deckX, card } = dealtLayout()
       order.forEach((ci, k) => { if (cards[ci] !== dealtCard) Object.assign(cards[ci].userData.s, deckSlot(k, deckX)) })
@@ -529,5 +677,6 @@ export async function mountDeck({ projects, selected, open }) {
   layoutFan(motion.reduced)
   status.textContent = ''
   shuffleBtn.disabled = false
+  gameBtn.hidden = false
   requestFrame()
 }

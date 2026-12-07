@@ -108,7 +108,14 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.2 1 4.5 3l2 3c1.3 2 2.5 3 4.5 3H21m0 0-3-3m3 3-3 3M3 17h3.5c1.2 0 2.1-.4 2.9-1.1M21 7h-3.5c-1.2 0-2.1.4-2.9 1.1M21 7l-3-3m3 3-3 3"/></svg>
               Shuffle &amp; deal
             </button>
+            <button class="btn btn--line" type="button" data-game hidden>Play match</button>
             <button class="btn btn--ghost" type="button" data-deck-reset hidden>Back to selected</button>
+          </div>
+          <div class="deck__game" data-game-panel hidden>
+            <p class="deck__dealt-label"><span class="cmd__sigil">&gt;</span> match <span data-game-stat></span></p>
+            <p class="deck__hint" data-game-hint role="status"></p>
+            <ul class="picks" data-game-found aria-label="Matched projects"></ul>
+            <div class="game__keys" data-game-keys role="group" aria-label="Cards, same as clicking the table"></div>
           </div>
           <div class="deck__dealt" data-dealt hidden>
             <p class="deck__dealt-label"><span class="cmd__sigil">&gt;</span> dealt</p>
