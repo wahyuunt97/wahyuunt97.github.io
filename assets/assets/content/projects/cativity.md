@@ -12,6 +12,9 @@ tech_stack:
   - SwiftData
   - WidgetKit
   - Lottie
+other_links:
+  - title: GitHub
+    url: https://github.com/wahyuunt97/cativity
 ---
 
 ## Project Overview

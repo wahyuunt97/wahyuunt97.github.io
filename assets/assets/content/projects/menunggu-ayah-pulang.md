@@ -10,6 +10,9 @@ category: Game
 tech_stack:
   - Construct 2
   - Air Console API
+other_links:
+  - title: GitHub
+    url: https://github.com/wahyuunt97/ggj2019_menunggu_ayam_pulang
 ---
 
 ## Project Overview

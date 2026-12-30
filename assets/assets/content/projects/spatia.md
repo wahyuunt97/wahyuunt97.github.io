@@ -12,6 +12,9 @@ tech_stack:
   - RoomPlan
   - SpriteKit
   - SwiftData
+other_links:
+  - title: App Store
+    url: https://apps.apple.com/id/app/spatia/id6720712186
 ---
 
 ## Project Overview

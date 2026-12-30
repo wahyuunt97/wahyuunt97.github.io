@@ -281,7 +281,7 @@ async function load() {
     if (!pr.ok || !pf.ok) throw new Error('bad response')
     const [{ projects }, profile] = await Promise.all([pr.json(), pf.json()])
     state.projects = projects
-    for (const cat of ['All', 'Game', 'App', 'Other']) {
+    for (const cat of ['All', 'Game', 'App', 'Prototype', 'Other']) {
       $(`[data-count="${cat}"]`).textContent = cat === 'All' ? projects.length : projects.filter((p) => p.category === cat).length
     }
     $('[data-all-count]').textContent = `See all ${projects.length} projects`

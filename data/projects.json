@@ -150,9 +150,14 @@
    "thumbnail": "assets/assets/images/projects/spatia.png",
    "video": null,
    "videos": [],
-   "links": [],
+   "links": [
+    {
+     "title": "App Store",
+     "url": "https://apps.apple.com/id/app/spatia/id6720712186"
+    }
+   ],
    "body": "## Project Overview\n\nSpatia! is an innovative iOS and iPadOS application that empowers non-interior designers to analyze and optimize their living spaces. Using advanced RoomPlan and SpriteKit technology, Spatia! enables users to scan and create a digital floor plan of their rooms, helping them arrange furniture for various activities to maximize comfort and functionality.\n\n### Key Features\n- **Smart Room Scanning**: Generate digital floor plans instantly using RoomPlan.\n- **Furniture Arrangement**: Visualize furniture placement and optimization.\n- **Intuitive Analysis**: Get recommendations for maximizing space utility.\n\n### Achievements\n- **Top 5 Team**: Selected as one of the top 5 teams from Apple Developer Academy Batam for government showcase.\n- **High Stability**: Achieved 0% crash rate on the last 3 updates.",
-   "completeness": 7.2
+   "completeness": 8.7
   },
   {
    "slug": "molecule-mastery",
@@ -178,12 +183,16 @@
    "videos": [],
    "links": [
     {
+     "title": "App Store",
+     "url": "https://apps.apple.com/id/app/moleculemastery/id6627338118"
+    },
+    {
      "title": "itch.io",
      "url": "https://wahyuunt97.itch.io/molecule-mastery"
     }
    ],
    "body": "## Project Overview\n\nMolecule Mastery gamifies chemistry learning by combining the 'Atom' card game with Augmented Reality. Players visualize chemical elements in 3D, making abstract concepts tangible and competitive.\n\n### features\n- **AR Visualization**: See atoms and molecules in real-world space.\n- **Multiplayer**: Competitive gameplay to motivate learning.\n- **Cross-Device**: Optimized for both iPhone and iPad screens.",
-   "completeness": 6.6
+   "completeness": 8.1
   },
   {
    "slug": "community-guardian",
@@ -293,9 +302,69 @@
    "thumbnail": "assets/assets/images/projects/main-display.jpg",
    "video": "https://www.youtube.com/watch?v=MG2Etv0AUuE",
    "videos": [],
-   "links": [],
+   "links": [
+    {
+     "title": "itch.io",
+     "url": "https://satoya85.itch.io/the-legend-of-axel"
+    }
+   ],
    "body": "## Project: The Legend of Axel\n\nKolaborasi: Trilogi Animation Studio (Bali) & Solo Game Developer\n\n### 1. Deskripsi Game\n\nThe Legend of Axel mengisahkan Axel, seorang penjelajah antariksa yang mendarat darurat di Bumi kuno yang terdistorsi oleh kekuatan tak dikenal. Untuk kembali ke rumah, ia harus menjelajahi dunia ini, mengalahkan para penjaganya, dan mengungkap kebenaran di balik transformasi planet tersebut.",
+   "completeness": 9.3
+  },
+  {
+   "slug": "koto-bluesharks",
+   "title": "Koto Bluesharks",
+   "category": "App",
+   "priority": 95,
+   "role": "Programmer",
+   "timeline": "Sep 2024 - Nov 2024",
+   "outcome": [
+    "Released on Google Play & App Store, 50+ Downloads in Month 1"
+   ],
+   "responsibility": [
+    "Developed the app using Flutter, integrated APIs from the WordPress website, and connected the new membership system, ensuring seamless functionality."
+   ],
+   "tech": [
+    "Flutter",
+    "WordPress API",
+    "Membership API"
+   ],
+   "thumbnail": "assets/assets/images/projects/bluesharks_detail.png",
+   "video": null,
+   "videos": [],
+   "links": [
+    {
+     "title": "App Store",
+     "url": "https://apps.apple.com/jp/app/id6741193664"
+    }
+   ],
+   "body": "## Project Overview\n\nKoto Bluesharks is a mobile application for a Japanese rugby club that transitioned from a WordPress-based website to a fully functional mobile experience. The app enhances fan engagement by providing exclusive content and a dedicated membership system.\n\n### Key Features\n- **News & Updates**: Integrated directly with the club's WordPress site.\n- **Membership Level**: Exclusive access for club members.\n- **Fan Engagement**: Wallpapers and interactive content.\n\n### Achievements\n- **Seamless Integration**: Successfully connected legacy WordPress data with modern mobile UI.\n- **Rapid Adoption**: Reached 50+ downloads within the first month of release.",
    "completeness": 7.8
+  },
+  {
+   "slug": "cloud-tap",
+   "title": "Cloud Tap",
+   "category": "Prototype",
+   "priority": 100,
+   "role": "Developer",
+   "timeline": "2026",
+   "outcome": [],
+   "responsibility": [],
+   "tech": [
+    "Phaser",
+    "TypeScript"
+   ],
+   "thumbnail": "assets/assets/images/projects/cloud-tap.jpg",
+   "video": "https://youtu.be/vHySBfAlCPQ",
+   "videos": [],
+   "links": [
+    {
+     "title": "GitHub",
+     "url": "https://github.com/wahyuunt97/phaser-cloud-tap"
+    }
+   ],
+   "body": "A one-button booth game. Players scan a QR code and shoot flying clouds on their own phones while a laptop shows everyone live. Made for the Cloud9 x JetBrains hackathon. Fan-made, not affiliated with or endorsed by Cloud9 or JetBrains.",
+   "completeness": 7.7
   },
   {
    "slug": "eternal-night-shift",
@@ -327,29 +396,35 @@
    "completeness": 7.4
   },
   {
-   "slug": "koto-bluesharks",
-   "title": "Koto Bluesharks",
+   "slug": "cativity",
+   "title": "Cativity",
    "category": "App",
-   "priority": 95,
-   "role": "Programmer",
-   "timeline": "Sep 2024 - Nov 2024",
+   "priority": 110,
+   "role": "Researcher, Animator, Programmer",
+   "timeline": "Apr 2024 - Jun 2024",
    "outcome": [
-    "Released on Google Play & App Store, 50+ Downloads in Month 1"
+    "Functional iOS App, HIG Compliant"
    ],
    "responsibility": [
-    "Developed the app using Flutter, integrated APIs from the WordPress website, and connected the new membership system, ensuring seamless functionality."
+    "Managed the programmer team, conducted research on student productivity, and developed interactive Lottie animations to gamify task management."
    ],
    "tech": [
-    "Flutter",
-    "WordPress API",
-    "Membership API"
+    "SwiftUI",
+    "SwiftData",
+    "WidgetKit",
+    "Lottie"
    ],
-   "thumbnail": "assets/assets/images/projects/bluesharks_detail.png",
+   "thumbnail": "assets/assets/images/projects/cativity_detail.png",
    "video": null,
    "videos": [],
-   "links": [],
-   "body": "## Project Overview\n\nKoto Bluesharks is a mobile application for a Japanese rugby club that transitioned from a WordPress-based website to a fully functional mobile experience. The app enhances fan engagement by providing exclusive content and a dedicated membership system.\n\n### Key Features\n- **News & Updates**: Integrated directly with the club's WordPress site.\n- **Membership Level**: Exclusive access for club members.\n- **Fan Engagement**: Wallpapers and interactive content.\n\n### Achievements\n- **Seamless Integration**: Successfully connected legacy WordPress data with modern mobile UI.\n- **Rapid Adoption**: Reached 50+ downloads within the first month of release.",
-   "completeness": 6.3
+   "links": [
+    {
+     "title": "GitHub",
+     "url": "https://github.com/wahyuunt97/cativity"
+    }
+   ],
+   "body": "## Project Overview\n\nCativity helps students become more time-conscious by caring for a digital cat that represents their daily activities. Completing scheduled tasks keeps the cat happy, gamifying the productivity experience.\n\n### Key Features\n- **Live Activities**: Track task progress directly from the lock screen.\n- **Interactive Cat**: Lottie animations respond to user's productivity status.\n- **Smart Reminders**: Context-aware notifications to keep students on track.",
+   "completeness": 7.1
   },
   {
    "slug": "psx-kampung-malam",
@@ -381,29 +456,93 @@
    "completeness": 6
   },
   {
-   "slug": "cativity",
-   "title": "Cativity",
-   "category": "App",
-   "priority": 110,
-   "role": "Researcher, Animator, Programmer",
-   "timeline": "Apr 2024 - Jun 2024",
-   "outcome": [
-    "Functional iOS App, HIG Compliant"
-   ],
-   "responsibility": [
-    "Managed the programmer team, conducted research on student productivity, and developed interactive Lottie animations to gamify task management."
-   ],
+   "slug": "farm-sun-simulator",
+   "title": "Farm Sun Simulator",
+   "category": "Prototype",
+   "priority": 100,
+   "role": "Developer",
+   "timeline": "2026",
+   "outcome": [],
+   "responsibility": [],
    "tech": [
-    "SwiftUI",
-    "SwiftData",
-    "WidgetKit",
-    "Lottie"
+    "Unity",
+    "Cesium"
    ],
-   "thumbnail": "assets/assets/images/projects/cativity_detail.png",
-   "video": null,
+   "thumbnail": "assets/assets/images/projects/farm-sun-simulator.jpg",
+   "video": "https://youtu.be/5HkfC3umcoE",
    "videos": [],
    "links": [],
-   "body": "## Project Overview\n\nCativity helps students become more time-conscious by caring for a digital cat that represents their daily activities. Completing scheduled tasks keeps the cat happy, gamifying the productivity experience.\n\n### Key Features\n- **Live Activities**: Track task progress directly from the lock screen.\n- **Interactive Cat**: Lottie animations respond to user's productivity status.\n- **Smart Reminders**: Context-aware notifications to keep students on track.",
+   "body": "A farm and a house placed on a real site in Angseri, Bali, on Google Photorealistic 3D Tiles. Change the time and date to watch the shadows move, walk inside the house, or move the farm to another location.",
+   "completeness": 6
+  },
+  {
+   "slug": "pande-putri-go",
+   "title": "Pande Putri Go",
+   "category": "App",
+   "priority": 75,
+   "role": "Mobile App Developer",
+   "timeline": "Sep 2022 - Nov 2023",
+   "outcome": [
+    "Released on Play Store & App Store, 5.0 Rating"
+   ],
+   "responsibility": [
+    "Developed the cross-platform application using React Native, managing feature updates and bug fixes for a seamless shopping experience."
+   ],
+   "tech": [
+    "React Native",
+    "Redux",
+    "E-Commerce"
+   ],
+   "thumbnail": "assets/assets/images/projects/ppgo_detail.png",
+   "video": null,
+   "videos": [],
+   "links": [
+    {
+     "title": "App Store",
+     "url": "https://apps.apple.com/id/app/my-pande-putri/id1608455773"
+    }
+   ],
+   "body": "## Project Overview\n\nPande Putri Go is a comprehensive e-commerce solution for a large supermarket chain in Denpasar. It allows customers to browse products, manage orders, and shop from the comfort of their homes.\n\n### Key Metrics\n- **Cross Platform**: Simultaneous iOS and Android release.\n- **User Satisfaction**: Achieved a perfect 5.0 rating on the App Store.",
+   "completeness": 6
+  },
+  {
+   "slug": "layangan",
+   "title": "Layangan",
+   "category": "Prototype",
+   "priority": 100,
+   "role": "Developer",
+   "timeline": "2026",
+   "outcome": [],
+   "responsibility": [],
+   "tech": [
+    "Unity",
+    "Motion sensor"
+   ],
+   "thumbnail": "assets/assets/images/projects/layangan.jpg",
+   "video": "https://youtu.be/XnbznUEkHKU",
+   "videos": [],
+   "links": [],
+   "body": "A kite flies on the laptop and your phone is the controller. Scan the QR code, then steer the kite with the phone's motion sensor. Built with Unity.",
+   "completeness": 5.7
+  },
+  {
+   "slug": "gesture-tractor",
+   "title": "Gesture Tractor",
+   "category": "Prototype",
+   "priority": 100,
+   "role": "Developer",
+   "timeline": "2026",
+   "outcome": [],
+   "responsibility": [],
+   "tech": [
+    "Unity",
+    "Hand tracking"
+   ],
+   "thumbnail": "assets/assets/images/projects/gesture-tractor.jpg",
+   "video": "https://youtu.be/1uuNpO9dAUM",
+   "videos": [],
+   "links": [],
+   "body": "Take apart, reassemble and rotate a 3D tractor with your hands. A webcam reads the gestures. Built with Unity.",
    "completeness": 5.6
   },
   {
@@ -537,29 +676,33 @@
    "completeness": 4.6
   },
   {
-   "slug": "pande-putri-go",
-   "title": "Pande Putri Go",
-   "category": "App",
-   "priority": 75,
-   "role": "Mobile App Developer",
-   "timeline": "Sep 2022 - Nov 2023",
+   "slug": "menunggu-ayah-pulang",
+   "title": "Menunggu Ayah Pulang",
+   "category": "Game",
+   "priority": 55,
+   "role": "Game Programmer",
+   "timeline": "Jan 2019",
    "outcome": [
-    "Released on Play Store & App Store, 5.0 Rating"
+    "Finished in 72 Hours, Air Console Integration"
    ],
    "responsibility": [
-    "Developed the cross-platform application using React Native, managing feature updates and bug fixes for a seamless shopping experience."
+    "Integrated the Air Console API to create a seamless local multiplayer experience within a 72-hour game jam timeframe."
    ],
    "tech": [
-    "React Native",
-    "Redux",
-    "E-Commerce"
+    "Construct 2",
+    "Air Console API"
    ],
-   "thumbnail": "assets/assets/images/projects/ppgo_detail.png",
+   "thumbnail": "assets/assets/images/projects/ayam_detail.png",
    "video": null,
    "videos": [],
-   "links": [],
-   "body": "## Project Overview\n\nPande Putri Go is a comprehensive e-commerce solution for a large supermarket chain in Denpasar. It allows customers to browse products, manage orders, and shop from the comfort of their homes.\n\n### Key Metrics\n- **Cross Platform**: Simultaneous iOS and Android release.\n- **User Satisfaction**: Achieved a perfect 5.0 rating on the App Store.",
-   "completeness": 4.5
+   "links": [
+    {
+     "title": "GitHub",
+     "url": "https://github.com/wahyuunt97/ggj2019_menunggu_ayam_pulang"
+    }
+   ],
+   "body": "## Project Overview\n\nA fast-paced multiplayer game where players sort chickens into coops. Built for Global Game Jam 2019 using Air Console, allowing smartphones to be used as controllers for a shared web screen.",
+   "completeness": 4.6
   },
   {
    "slug": "goa-lawah",
@@ -583,30 +726,6 @@
    "links": [],
    "body": "## Project Overview\n\nGoa Lawah is an Android-based adventure game created for the Global Game Jam 2017 ('Waves' theme). Players control a bat navigating a mysterious cave that shifts between light and dark, avoiding obstacles in a challenging environment.\n\n### Development Speed\n- **72 Hours**: Built entirely from scratch during the hackathon.\n- **Solo Dev**: Handled all programming duties independently.",
    "completeness": 3.6
-  },
-  {
-   "slug": "menunggu-ayah-pulang",
-   "title": "Menunggu Ayah Pulang",
-   "category": "Game",
-   "priority": 55,
-   "role": "Game Programmer",
-   "timeline": "Jan 2019",
-   "outcome": [
-    "Finished in 72 Hours, Air Console Integration"
-   ],
-   "responsibility": [
-    "Integrated the Air Console API to create a seamless local multiplayer experience within a 72-hour game jam timeframe."
-   ],
-   "tech": [
-    "Construct 2",
-    "Air Console API"
-   ],
-   "thumbnail": "assets/assets/images/projects/ayam_detail.png",
-   "video": null,
-   "videos": [],
-   "links": [],
-   "body": "## Project Overview\n\nA fast-paced multiplayer game where players sort chickens into coops. Built for Global Game Jam 2019 using Air Console, allowing smartphones to be used as controllers for a shared web screen.",
-   "completeness": 3.1
   },
   {
    "slug": "love-pager-panic",

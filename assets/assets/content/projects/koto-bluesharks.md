@@ -11,6 +11,9 @@ tech_stack:
   - Flutter
   - WordPress API
   - Membership API
+other_links:
+  - title: App Store
+    url: https://apps.apple.com/jp/app/id6741193664
 ---
 
 ## Project Overview

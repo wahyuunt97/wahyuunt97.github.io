@@ -12,6 +12,9 @@ tech_stack:
   - RealityKit
   - SceneKit
   - AR
+other_links:
+  - title: App Store
+    url: https://apps.apple.com/id/app/moleculemastery/id6627338118
 ---
 
 ## Project Overview

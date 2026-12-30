@@ -11,6 +11,9 @@ tech_stack:
   - React Native
   - Redux
   - E-Commerce
+other_links:
+  - title: App Store
+    url: https://apps.apple.com/id/app/my-pande-putri/id1608455773
 ---
 
 ## Project Overview
